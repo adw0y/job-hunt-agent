@@ -1,0 +1,55 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# local dev data
+/data
+
+# don't commit hand-off docs that contain personal context
+NEXT_SESSION.md
+
+# saved prod page dumps used for one-off render checks
+dash.html
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+
+# ...but the template MUST be committed — it is the setup documentation.
+# `.env*` above swallows it, so this un-ignores it explicitly.
+!.env.example

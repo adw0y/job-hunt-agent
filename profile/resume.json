@@ -1,0 +1,52 @@
+{
+  "_comment": "The STRUCTURED resume. lib/tailor.ts feeds this to Gemini to reword bullets against a specific JD, and lib/pdf/resume-template.tsx renders the tailored result as a PDF. The model is under hard instructions never to invent anything not present here, and to keep the same roles, the same order and the same number of bullets — so what you write here is the ceiling on what it can ever claim. Anything absent from this file can never appear in a tailored resume.",
+
+  "name": "",
+  "email": "",
+  "phone": "",
+  "location": "",
+  "links": {
+    "linkedin": "",
+    "portfolio": "",
+    "github": ""
+  },
+
+  "_summaryNote": "2-3 sentences. The tailorer rewrites this per JD but stays factually inside it.",
+  "summary": "",
+
+  "education": [
+    {
+      "degree": "",
+      "institution": "",
+      "graduationYear": 0,
+      "score": ""
+    }
+  ],
+
+  "_experienceNote": "Most recent first. Bullets are action-led, one sentence, under 200 chars, and carry a number wherever one honestly exists — the tailorer preserves quantified outcomes exactly and cannot add them.",
+  "experience": [
+    {
+      "role": "",
+      "company": "",
+      "location": "",
+      "dates": "",
+      "bullets": []
+    }
+  ],
+
+  "positionsOfResponsibility": [],
+
+  "competitions": [],
+
+  "projects": [],
+
+  "skills": {
+    "languagesAndSoftware": [],
+    "coursework": {},
+    "tools": []
+  },
+
+  "awards": [],
+
+  "extraCurricular": []
+}
