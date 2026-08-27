@@ -1,24 +1,24 @@
 {
-  "_comment": "The STRUCTURED resume. lib/tailor.ts feeds this to Gemini to reword bullets against a specific JD, and lib/pdf/resume-template.tsx renders the tailored result as a PDF. The model is under hard instructions never to invent anything not present here, and to keep the same roles, the same order and the same number of bullets — so what you write here is the ceiling on what it can ever claim. Anything absent from this file can never appear in a tailored resume.",
+  "_comment": "The STRUCTURED resume. lib/tailor.ts feeds this to Gemini to reword bullets against a specific JD, and lib/pdf/resume-template.tsx renders the tailored result as a PDF. The model is under hard instructions never to invent anything not present here, and to keep the same roles, the same order and the same number of bullets — so what is written here is the ceiling on what it can ever claim. Anything absent from this file can never appear in a tailored resume. Every figure below is copied verbatim from Adway_Jha_PM.pdf.",
 
-  "name": "",
-  "email": "",
-  "phone": "",
-  "location": "",
+  "name": "Adway Jha",
+  "email": "adwayjha06@gmail.com",
+  "phone": "+91 8655194335",
+  "location": "Kharagpur, India",
   "links": {
-    "linkedin": "",
+    "linkedin": "https://www.linkedin.com/in/adway-jha/",
     "portfolio": "",
     "github": ""
   },
 
   "_summaryNote": "2-3 sentences. The tailorer rewrites this per JD but stays factually inside it.",
-  "summary": "",
+  "summary": "Fourth-year B.Arch student at IIT Kharagpur working across product, growth and AI engineering. Product management intern at Blinkit and Dream11, growth engineering intern at Toddle, and research intern at Harvard Business School. Founder of Quiet, a privacy-first on-device AI tool with paying pilot users. Comfortable shipping AI/automation pipelines end to end and taking ambiguous problems from 0 to 1.",
 
   "education": [
     {
-      "degree": "",
-      "institution": "",
-      "graduationYear": 0,
+      "degree": "Bachelor of Architecture (B.Arch)",
+      "institution": "Indian Institute of Technology (IIT) Kharagpur",
+      "graduationYear": 2028,
       "score": ""
     }
   ],
@@ -26,27 +26,144 @@
   "_experienceNote": "Most recent first. Bullets are action-led, one sentence, under 200 chars, and carry a number wherever one honestly exists — the tailorer preserves quantified outcomes exactly and cannot add them.",
   "experience": [
     {
-      "role": "",
-      "company": "",
-      "location": "",
-      "dates": "",
-      "bullets": []
+      "role": "Founder",
+      "company": "Quiet",
+      "location": "Remote",
+      "dates": "May '26 - Present",
+      "bullets": [
+        "Converted 3 early ICP-fit therapists into paid pilot users at $19/mo, conducting 40+ customer-discovery interviews across the therapy and law verticals.",
+        "Eliminated third-party breach risk by engineering a privacy-first AI note-taking tool using WhisperKit and Ollama for fully on-device, offline transcription."
+      ]
+    },
+    {
+      "role": "Product Management Intern",
+      "company": "Blinkit",
+      "location": "Gurugram, India",
+      "dates": "May '26 - Jul '26",
+      "bullets": [
+        "Designed an inbound-stage profiler across 5 warehouses, diagnosing image-SKU mismatch as the primary driver of picking failures across 50K+ SKUs.",
+        "Slashed manual cataloguing ~65% and enabled automated putaway by engineering a VLM pipeline extracting 70+ attributes/SKU at ~92% accuracy.",
+        "Spearheaded rollout by authoring the PRD mapping 8 app flows across WMS, store ops, consumer and vendor surfaces for 5 cross-functional teams."
+      ]
+    },
+    {
+      "role": "Growth Engineering Intern",
+      "company": "Toddle",
+      "location": "Remote",
+      "dates": "Dec '25 - Apr '26",
+      "bullets": [
+        "Slashed manual ops effort ~70% across edtech clients by building AI-driven workflows on n8n, automating 880+ programs and 100+ sales opportunities.",
+        "Eliminated ~15 hrs/week of manual data entry and analysis and accelerated CRM sync by ~85% across teams through API-driven JavaScript pipelines.",
+        "Compressed QBR prep from 2 days to 2 hours by architecting an LLM system turning unstructured customer data into auto-generated insight reports."
+      ]
+    },
+    {
+      "role": "Product Intern",
+      "company": "Dream11",
+      "location": "Mumbai, India",
+      "dates": "Jun '25 - Jul '25",
+      "bullets": [
+        "Replaced gut-led marketing and CS decisions with a Promotion Intelligence Tool tracking CTR, conversion and retention KPIs across 220M+ users.",
+        "Slashed stakeholder reporting time 80% by building interactive dashboards (Flask + Chart.js) and automating Notion reporting pipelines on n8n/Lovable.",
+        "Optimized marketing ROI by 20% by simulating test-vs-control (holdout) cohorts to pinpoint statistically significant promotional lift signals (p<0.05)."
+      ]
+    },
+    {
+      "role": "Research Intern",
+      "company": "Harvard Business School",
+      "location": "Remote",
+      "dates": "Jan '25 - Mar '25",
+      "bullets": [
+        "Analyzed longitudinal data for 500+ Fortune 500 CEOs via Bloomberg and LinkedIn, mapping cross-border mobility to test performance hypotheses.",
+        "Constructed a 10,000+ CEO-year panel across 8+ sources; regressions showed immigrant CEOs significantly outperform in globally-exposed sectors."
+      ]
+    },
+    {
+      "role": "Live Project Associate",
+      "company": "CARS24 (Loans24 PMF Validation)",
+      "location": "Remote",
+      "dates": "Oct '24 - Dec '24",
+      "bullets": [
+        "Mapped 20+ demand drivers via 90+ surveys, projecting 15.1% CAGR and resolving 7+ pain points across documentation and disbursement flows.",
+        "Slashed loan-approval friction by 20% by building an AI-powered credit-assessment model, accelerating onboarding efficiency and platform accessibility."
+      ]
     }
   ],
 
-  "positionsOfResponsibility": [],
+  "positionsOfResponsibility": [
+    {
+      "role": "Editor & Student Representative",
+      "organization": "Technology Students' Gymkhana, IIT Kharagpur",
+      "dates": "Jul '25 - Apr '26",
+      "bullets": [
+        "Led the first amendment of the Gymkhana Constitution in 22 years, making it gender-neutral and fully inclusive of the LGBTQ+ community on campus.",
+        "Managed INR 250K+ in finances, directed 8+ flagship publications reaching 20,000+ students and audited food compliance across 20+ residence halls.",
+        "Ran logistics hosting Gautam Adani (Chairman, Adani Group) for IIT KGP's 75th Foundation Day (2,000+ attendees), co-producing a 50,000-view reel."
+      ]
+    },
+    {
+      "role": "Director",
+      "organization": "Alpha Consults",
+      "dates": "Aug '24 - Jul '25",
+      "bullets": [
+        "Rapido (India's largest bike-taxi platform): launched Bike Pink, onboarding 300+ women captains via 20+ NGO partnerships across Delhi and Kolkata.",
+        "Marico (Indian FMCG major behind Parachute and Saffola): designed Kaya's D2C and HORECA GTM strategy, profiling 500+ retail nodes in 10 cities.",
+        "Directed a 30+ member team across 6+ live projects, producing 3 sectoral reports and 2 newsletters with 30+ business, finance and geopolitics articles."
+      ]
+    }
+  ],
 
-  "competitions": [],
+  "competitions": [
+    {
+      "title": "National Finalist & Gold Medalist (East Zone) — Nation Building 2025",
+      "organization": "Nation Building 2025",
+      "date": "2025",
+      "bullets": [
+        "Top 5 of 57,200+ participants, with a 100-Olympic-medal roadmap for India's Sports Minister."
+      ]
+    },
+    {
+      "title": "Gold Medalist — Case-a-Blanca",
+      "organization": "Indian Institute of Management, Bangalore",
+      "date": "",
+      "bullets": [
+        "Gold Medalist among 6,000+ by building a PCA-based logistic-regression model forecasting supply-chain disruptions."
+      ]
+    },
+    {
+      "title": "State Rank 1 & National Finalist — JNNSMEE 2019",
+      "organization": "NCERT's 46th Jawaharlal Nehru National Science Exhibition",
+      "date": "2019",
+      "bullets": [
+        "State Rank 1 and National Finalist with a futuristic sustainable-cities model."
+      ]
+    },
+    {
+      "title": "2x Winner — Inter-College Design-24",
+      "organization": "IIT Kharagpur, Jadavpur University & IIEST Shibpur",
+      "date": "",
+      "bullets": [
+        "Two-time winner of a 24-hour architecture challenge run jointly by three institutes."
+      ]
+    }
+  ],
 
   "projects": [],
 
   "skills": {
-    "languagesAndSoftware": [],
+    "languagesAndSoftware": ["Python", "JavaScript", "SQL", "Flask", "Chart.js"],
     "coursework": {},
-    "tools": []
+    "tools": ["n8n", "Lovable", "Notion", "Bloomberg", "WhisperKit", "Ollama", "LLM pipelines", "VLM pipelines"]
   },
 
-  "awards": [],
+  "awards": [
+    "Podium finishes in 9 of 10 national strategy, consulting and finance case competitions against teams from India's leading STEM and business schools",
+    "Perplexity Campus Partner: drove 80+ Comet browser sign-ups in 30 days via sustained, targeted outreach across the IIT Kharagpur community"
+  ],
 
-  "extraCurricular": []
+  "extraCurricular": [
+    { "category": "Journalism", "detail": "Authored 15+ student-grievance stories reaching 20K+ readers and managed Awaaz's annual newsletter, securing 7 institutional sponsors." },
+    { "category": "Technology", "detail": "Co-coordinated the 13th Indian Case Challenge (7,200+ participants), securing a CFA Institute tie-up, the first for any Indian STEM college." },
+    { "category": "Music", "detail": "Won Gold in 7 Western Vocals and Group events at the IIT KGP General Championship and Open IIT, placing 1st among 20+ residence halls." }
+  ]
 }

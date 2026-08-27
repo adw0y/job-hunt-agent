@@ -159,7 +159,7 @@ if (profileGaps().length > 0) {
   }
   check(text.includes(ME.intro), 'carries the intro');
   check(
-    text.includes(`available from ${ME.availability.from}`),
+    text.includes(ME.availability.line),
     'carries the availability line',
     'the sentence that answers "can this person actually start?"'
   );
@@ -670,7 +670,7 @@ for (const [label, d] of [['pitch', pitchDraft], ['application', applyDraft]] as
   }
   check(Boolean(d?.text.includes(ME.intro)), `the ${label} draft carries the intro`);
   check(
-    Boolean(d?.text.includes(`available from ${ME.availability.from}`)),
+    Boolean(d?.text.includes(ME.availability.line)),
     `the ${label} draft states availability`
   );
 }

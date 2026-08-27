@@ -37,10 +37,10 @@ export type Credential = {
 
 export const ME = {
   name: {
-    full: todo('your full name, as it should appear on the resume'),
+    full: 'Adway Jha',
     /** Used for "Hi, I'm X" and the email sign-off. */
-    first: todo('the name you go by'),
-    last: todo('your surname'),
+    first: 'Adway',
+    last: 'Jha',
   },
 
   contact: {
@@ -48,30 +48,30 @@ export const ME = {
      * The address on your resume and in your email signature. May differ from GMAIL_USER,
      * which is the account that actually sends — set that in .env.local, not here.
      */
-    email: todo('your contact email'),
-    phone: todo('your phone, with country code, e.g. +91 9XXXXXXXXX'),
-    city: todo('your city'),
-    country: todo('your country'),
-    timezone: todo('e.g. IST (GMT+5:30)'),
+    email: 'adwayjha06@gmail.com',
+    phone: '+91 8655194335',
+    city: 'Kharagpur',
+    country: 'India',
+    timezone: 'IST (GMT+5:30)',
   },
 
   links: {
-    linkedin: todo('https://www.linkedin.com/in/...'),
+    linkedin: 'https://www.linkedin.com/in/adway-jha/',
     /** Leave as '' if you don't have one. Empty is fine; a TODO is not. */
     portfolio: '',
     github: '',
   },
 
   education: {
-    institution: todo('your college or university, in full'),
+    institution: 'Indian Institute of Technology, Kharagpur',
     /**
      * The short form you'd actually type to a stranger. This is what goes under your name in
      * the sign-off and into the subject line, so it should read the way a person says it out
      * loud ("IIT Kgp", "BITS Pilani", "NIT Trichy"), not the registrar's version.
      */
-    shortName: todo('short form, e.g. IIT Kgp'),
-    degree: todo('e.g. B.Tech Computer Science'),
-    gradYear: 0,
+    shortName: 'IIT Kgp',
+    degree: 'B.Arch',
+    gradYear: 2028,
     /** CGPA or percentage, as you'd write it. '' if you'd rather not state it. */
     score: '',
   },
@@ -82,12 +82,21 @@ export const ME = {
    * A startup reading an unsolicited application from a student has exactly one disqualifying
    * question: "can this person actually start?" Leaving it unanswered means the reader supplies
    * their own answer, and the pessimistic one is free. Every template states this explicitly.
+   *
+   * ⚠️ ONE FREE-TEXT SENTENCE, NOT A {from, shape} PAIR. It was a pair until the owner's real
+   * answer arrived and did not fit it: remote work can start immediately, on-site can start in
+   * January 2027 and is location-flexible, full-time waits for graduation. Three different
+   * answers to three different questions a reader might be asking, and squeezing them into
+   * "available from X (Y)" would have meant publishing one of them and hiding two.
+   *
+   * Keep it to one or two sentences. It sits near the end of the email, where a reader who has
+   * already decided they are interested goes looking for the catch.
    */
   availability: {
-    /** Human phrasing, dropped straight into the email. e.g. 'January 2027'. */
-    from: todo('when you can start, e.g. January 2027'),
-    /** Optional qualifier: 'full-time', 'a 6-month internship', 'part-time until May'. */
-    shape: todo('full-time / internship / duration'),
+    /** Dropped into the email as written. No interpolation, no reformatting. */
+    line:
+      'I can start remote work immediately, and from January 2027 I can join on-site anywhere. ' +
+      'I graduate in 2028 and am open to full-time from then.',
   },
 
   /**
@@ -96,7 +105,19 @@ export const ME = {
    * Write it as you would say it. It should survive being read by someone who is skimming:
    * who you are, where you are, what you have actually done.
    */
-  intro: todo('one sentence: who you are, where you study/work, what you do'),
+  /**
+   * Written to match the owner's own cold emails, which open "I'm Adway, a third-year at IIT
+   * Kharagpur…" — warm, first person, no buzzwords.
+   *
+   * ⚠️ SAYS FOURTH-YEAR, NOT THIRD. The owner's saved templates say "third-year" and were
+   * written in an earlier academic year; on a 2023-2028 B.Arch, the 2026-27 year is the fourth
+   * of five. Left as a deliberate correction rather than copied forward, because a recruiter
+   * who checks LinkedIn against the email finds a contradiction that costs more than the
+   * sentence is worth. Change it here if the numbering works differently.
+   */
+  intro:
+    "I'm Adway, a fourth-year at IIT Kharagpur. I've spent the last two years across product, " +
+    'growth and AI engineering, and I like taking ambiguous problems from 0 to 1.',
 
   /**
    * ⚠️ VERBATIM INTO EVERY COLD EMAIL. Your strongest 4-6 items, your own figures.
@@ -107,15 +128,57 @@ export const ME = {
    *  - One line each. A founder reads these on a phone, in a lift.
    *  - Do not pad to six. Four real ones outperform six with two weak entries.
    */
+  /**
+   * ⚠️ EVERY FIGURE BELOW IS COPIED FROM THE OWNER'S CV, NOT SUMMARISED FROM IT. 70+, ~92%,
+   * ~65%, 220M+, 20%, ~70%, 880+, 3, $19/mo, 40+, 30+ are their claims about their own work.
+   * Nothing here was rounded, combined or "tightened" — a metric that drifts by one refactor
+   * is a metric the sender cannot defend in the interview it earns them.
+   *
+   * Range-led on the owner's preference: product at scale, growth engineering, a founded
+   * product with paying users, and consulting leadership. That spread is what makes the same
+   * email work for a PM role, a founder's-office role and a generalist one.
+   */
   credentials: [
-    { label: todo('Company or project'), detail: todo('what you built and the number it moved') },
+    {
+      label: 'Blinkit',
+      detail:
+        'Built a VLM pipeline extracting 70+ attributes/SKU at ~92% accuracy, cutting manual cataloguing ~65%.',
+    },
+    {
+      label: 'Dream11',
+      detail:
+        'Shipped a Promotion Intelligence Tool tracking CTR, conversion and retention across 220M+ users, lifting marketing ROI 20%.',
+    },
+    {
+      label: 'Toddle',
+      detail:
+        'Cut manual ops effort ~70% with AI workflows on n8n, automating 880+ programs across edtech clients.',
+    },
+    {
+      label: 'Quiet',
+      detail:
+        'Founded a privacy-first on-device AI tool for lawyers and therapists; 3 paid pilot users at $19/mo from 40+ discovery interviews.',
+    },
+    {
+      label: 'Alpha Consults',
+      detail:
+        'Directed a 30+ member student consultancy across 6+ live projects for Marico, Rapido and CARS24.',
+    },
   ] as Credential[],
 
   /**
    * How every email signs off. Rendered one line each, after 'Best,'.
-   * Typically [first name, institution] — the college line is doing real work for a student.
+   *
+   * ⚠️ NAME AND INSTITUTE ONLY, NO PHONE OR EMAIL LINE — and that is a rendering constraint,
+   * not a style preference. lib/mail-html.ts bolds standalone numbers of two digits or more so
+   * that metrics stand out, and it skips a match only when it occupies a whole line by itself.
+   * A signature line reading "+91 8655194335 | adwayjha06@gmail.com" is therefore part-bolded
+   * mid-line, which looks like a rendering fault in an otherwise careful email.
+   *
+   * Nothing is lost: the sending Gmail already carries the address, the resume PDF is attached
+   * to every message, and the phone number is on it.
    */
-  signOff: [] as string[],
+  signOff: ['Adway Jha', 'IIT Kharagpur'] as string[],
 
   /**
    * Subject lines. Deliberately NOT interpolated with the role or company.
@@ -130,10 +193,14 @@ export const ME = {
    * a person typed in a hurry, which is the entire point of it. Keep whatever casing you pick.
    */
   subject: {
+    // ⚠️ THE CASING IS DELIBERATE AND IS NOT A TYPO TO TIDY UP. Lower-case "saw", lower-case
+    // "adway", "linkedIn" and "Kgp" exactly as written, smiley included. It reads as something
+    // typed in a hurry by a person, which is the whole point of it; sentence-casing this would
+    // quietly turn it into the mail-merge it is trying not to look like.
     /** For a post you found on LinkedIn. */
-    linkedin: todo('e.g. saw your linkedIn post, <name> from <college> :)'),
+    linkedin: 'saw your linkedIn post, adway from IIT Kgp :)',
     /** For everything else. */
-    generic: todo('e.g. saw your post, <name> from <college> :)'),
+    generic: 'saw your post, adway from IIT Kgp :)',
   },
 
   /**
@@ -147,7 +214,13 @@ export const ME = {
    * Include: your sending Gmail, your college address, every personal alias, and any
    * company inbox you have access to.
    */
-  ownAddresses: [] as string[],
+  ownAddresses: [
+    'adwayjha06@gmail.com',
+    // ⚠️ INCOMPLETE — ADD YOUR IIT KGP ADDRESS AND ANY OTHER ALIAS HERE.
+    // This list is not validated against anything, so a missing entry fails silently and only
+    // shows up as a cold application arriving in your own inbox. Likely the @kgpian.iitkgp.ac.in
+    // one; add any address you have ever posted publicly, plus any inbox you sit behind.
+  ] as string[],
 
   /**
    * The resume PDF attached to outreach, relative to the project root.

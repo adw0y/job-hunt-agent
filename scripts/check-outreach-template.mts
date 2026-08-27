@@ -87,7 +87,7 @@ for (const c of ME.credentials) {
 }
 check('carries the intro', t.includes(ME.intro));
 // The line that answers "can this person actually start?" — see ME.availability.
-check('carries the availability line', t.includes(`available from ${ME.availability.from}`));
+check('carries the availability line', t.includes(ME.availability.line));
 for (const line of ME.signOff) {
   check(`sign-off line present: ${line}`, t.includes(line));
 }

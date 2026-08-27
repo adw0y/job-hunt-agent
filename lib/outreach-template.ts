@@ -92,7 +92,7 @@ export function renderOutreachTemplate(
     // from a student has one disqualifying question — "can they actually start?" — and an
     // unanswered question gets the pessimistic answer for free. The upstream project omitted
     // this entirely. See ME.availability.
-    `I'm available from ${ME.availability.from} (${ME.availability.shape}).`,
+    ME.availability.line,
     '',
     "With the recent funding, I imagine there's a lot on your plate, and I'd love to take one or two things off it.",
     '',

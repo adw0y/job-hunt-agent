@@ -239,7 +239,7 @@ const INTRO = ME.intro;
  * they start, and for how long?" before they ask anything else. Unanswered, they assume the
  * answer is inconvenient and move on — it costs them nothing to do so.
  */
-const AVAILABILITY = `I'm available from ${ME.availability.from} (${ME.availability.shape}).`;
+const AVAILABILITY = ME.availability.line;
 
 /**
  * Build the application email, or null when there is nobody to greet.
