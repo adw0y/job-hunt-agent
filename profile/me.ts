@@ -24,6 +24,17 @@
  * leave the building while any survives, which is the difference between "I forgot to fill in
  * my LinkedIn" and "a stranger received an email signed TODO".
  */
+/**
+ * Track keys ARE role categories. Type-only import, so this file still has no runtime
+ * dependency on lib/ and there is no cycle with the templates that import both.
+ *
+ * Deliberately not a separate union: a second list of family names would drift from the one in
+ * lib/job-category.ts, and then a role would be ranked as one family and emailed as another.
+ */
+import type { JobCategory } from '@/lib/job-category';
+
+export type TrackKey = JobCategory;
+
 export const TODO = 'TODO:';
 
 const todo = (what: string) => `${TODO} ${what}`;
@@ -57,8 +68,17 @@ export const ME = {
 
   links: {
     linkedin: 'https://www.linkedin.com/in/adway-jha/',
-    /** Leave as '' if you don't have one. Empty is fine; a TODO is not. */
-    portfolio: '',
+    /**
+     * ⚠️ THIS DOMAIN DID NOT RESOLVE WHEN IT WAS ADDED — `adwayjha.pm` returned NXDOMAIN, not
+     * a timeout or a 404, meaning no DNS record existed at all.
+     *
+     * It is wired in on the owner's instruction and appears in the sign-off of every outreach
+     * email. A link that fails to load is worse than no link: the recipient who cared enough
+     * to click is the one you lose, and they read it as carelessness rather than as a domain
+     * still being set up. VERIFY IT LOADS BEFORE RAISING ANY SEND CAP. If it is not going
+     * live, set this to '' and drop it from `signOff` below.
+     */
+    portfolio: 'https://adwayjha.pm',
     github: '',
   },
 
@@ -178,7 +198,9 @@ export const ME = {
    * Nothing is lost: the sending Gmail already carries the address, the resume PDF is attached
    * to every message, and the phone number is on it.
    */
-  signOff: ['Adway Jha', 'IIT Kharagpur'] as string[],
+  // `adwayjha.pm` is safe to put here despite the bolding rule above: it carries no run of two
+  // or more digits, so nothing in it matches. See the NXDOMAIN warning on `links.portfolio`.
+  signOff: ['Adway Jha', 'IIT Kharagpur', 'adwayjha.pm'] as string[],
 
   /**
    * Subject lines. Deliberately NOT interpolated with the role or company.
@@ -216,10 +238,10 @@ export const ME = {
    */
   ownAddresses: [
     'adwayjha06@gmail.com',
-    // ⚠️ INCOMPLETE — ADD YOUR IIT KGP ADDRESS AND ANY OTHER ALIAS HERE.
-    // This list is not validated against anything, so a missing entry fails silently and only
-    // shows up as a cold application arriving in your own inbox. Likely the @kgpian.iitkgp.ac.in
-    // one; add any address you have ever posted publicly, plus any inbox you sit behind.
+    'adwayjha@kgpian.iitkgp.ac.in',
+    // Add any further alias or shared inbox here. This list is not validated against anything,
+    // so a missing entry fails silently and surfaces only as a cold application landing in your
+    // own inbox — which then starts a follow-up sequence against your own auto-reply.
   ] as string[],
 
   /**
@@ -233,6 +255,352 @@ export const ME = {
     path: ['profile', 'resume.pdf'] as string[],
   },
 } as const;
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════════════════
+ *  TRACKS — one email per role family.
+ * ═══════════════════════════════════════════════════════════════════════════════════════════
+ *
+ * A single set of credentials cannot serve a VC fund and an AI-engineering team. The fund
+ * wants to see judgement about markets; the team wants to see something you shipped. Sending
+ * both the same five bullets means at least one of them reads a paragraph of irrelevance and
+ * stops there.
+ *
+ * So each family gets its own intro and its own bullets, drawn from the SAME CV. Nothing here
+ * is a new claim — every figure below already appears in profile/resume.json and in
+ * Adway_Jha_PM.pdf. What changes between tracks is which true things lead.
+ *
+ * ⚠️ THE KEYS ARE `JobCategory` VALUES FROM lib/job-category.ts, NOT A SECOND TAXONOMY.
+ * This project's recurring failure is two divergent definitions of one thing — the
+ * Chief-of-Staff bug lived in two places, and so did "what counts as sendable". There is one
+ * answer to "what family is this role", it lives in job-category.ts, and this maps that answer
+ * onto copy. Adding a family means adding it THERE first.
+ *
+ * A category with no track falls back to `ME.intro` and `ME.credentials`, which is the
+ * general-purpose email. That is the correct behaviour for `other`: a title the categoriser
+ * could not resolve is exactly when you want the broad pitch rather than a confident guess.
+ */
+export type Track = {
+  /** Replaces `ME.intro` for this family. One sentence, first person. */
+  intro: string;
+  /** Replaces `ME.credentials`. Ordered — the first bullet is the one that gets read. */
+  credentials: Credential[];
+};
+
+export const TRACKS: Partial<Record<TrackKey, Track>> = {
+  /** PM, APM, product ops. Also "AI Product Manager", which is a product role. */
+  product: {
+    intro:
+      "I'm Adway, a fourth-year at IIT Kharagpur. I've spent the last two years in product roles " +
+      'at Blinkit and Dream11, and I like turning a vague problem into something shipped.',
+    credentials: [
+      {
+        label: 'Blinkit',
+        detail:
+          'Diagnosed image-SKU mismatch as the primary driver of picking failures across 50K+ SKUs, then authored the PRD mapping 8 app flows for 5 cross-functional teams.',
+      },
+      {
+        label: 'Dream11',
+        detail:
+          'Shipped a Promotion Intelligence Tool tracking CTR, conversion and retention across 220M+ users, lifting marketing ROI 20%.',
+      },
+      {
+        label: 'CARS24',
+        detail:
+          "Ran PMF validation for Loans24, mapping 20+ demand drivers via 90+ surveys and resolving 7+ pain points across documentation and disbursement flows.",
+      },
+      {
+        label: 'Toddle',
+        detail:
+          'Compressed QBR prep from 2 days to 2 hours with an LLM system turning unstructured customer data into insight reports.',
+      },
+      {
+        label: 'Quiet',
+        detail:
+          'Founded a privacy-first on-device AI tool; 3 paid pilot users at $19/mo from 40+ customer-discovery interviews.',
+      },
+    ],
+  },
+
+  /**
+   * Consulting, strategy, operations, business analysis, program management.
+   *
+   * ⚠️ ONE TRACK FOR ALL OF THESE, on the owner's instruction: "for things like strategy and
+   * operations you can use a common one". They hire for the same thing — structuring a messy
+   * problem and driving it to a decision — and splitting them would mean maintaining four
+   * near-identical emails that drift apart.
+   */
+  consulting: {
+    intro:
+      "I'm Adway, a fourth-year at IIT Kharagpur. I've spent the last two years on client-facing " +
+      'strategy and product work, and I enjoy structuring messy problems into something a team can act on.',
+    credentials: [
+      {
+        label: 'Alpha Consults',
+        detail:
+          'Directed a 30+ member student consultancy across 6+ live projects, delivering for Marico, Rapido and CARS24.',
+      },
+      {
+        label: 'Marico',
+        detail:
+          "Designed Kaya's D2C and HORECA GTM strategy, profiling 500+ retail nodes across 10 cities.",
+      },
+      {
+        label: 'Rapido',
+        detail:
+          'Launched Bike Pink, onboarding 300+ women captains via 20+ NGO partnerships across Delhi and Kolkata.',
+      },
+      {
+        label: 'CARS24',
+        detail:
+          'Mapped 20+ demand drivers via 90+ surveys for a ~$8B used-car financing market, projecting 15.1% CAGR.',
+      },
+      {
+        label: 'Case competitions',
+        detail:
+          "Gold at IIM Bangalore's Case-a-Blanca among 6,000+, and podium finishes in 9 of 10 national strategy and consulting competitions.",
+      },
+    ],
+  },
+
+  /** VC, PE, investment and deal roles. */
+  vc: {
+    // Lifted in spirit from the owner's own VC outreach, which opened by naming the curiosity
+    // rather than the credential. It is the one family where wanting to learn reads as an
+    // asset instead of a gap.
+    intro:
+      "I'm Adway, a fourth-year at IIT Kharagpur. I spend a lot of time reading about Indian " +
+      "startups, and I'm keen to learn how investing actually works, from sourcing through diligence.",
+    credentials: [
+      {
+        label: 'Harvard Business School',
+        detail:
+          'Built a 10,000+ CEO-year panel across 8+ sources; regressions showed immigrant CEOs significantly outperform in globally-exposed sectors.',
+      },
+      {
+        label: 'CARS24',
+        detail:
+          'Ran PMF validation for Loans24 in a ~$8B market, mapping 20+ demand drivers via 90+ surveys and projecting 15.1% CAGR.',
+      },
+      {
+        label: 'Alpha Consults',
+        detail:
+          'Directed a 30+ member consultancy across 6+ live projects, producing 3 sectoral reports on Marico, Rapido and CARS24.',
+      },
+      {
+        label: 'Quiet',
+        detail:
+          'Founded a privacy-first on-device AI tool and took it to 3 paid pilot users at $19/mo from 40+ customer-discovery interviews.',
+      },
+      {
+        label: 'Case-a-Blanca',
+        detail:
+          'Gold among 6,000+ at IIM Bangalore with a PCA-based logistic-regression model forecasting supply-chain disruptions.',
+      },
+    ],
+  },
+
+  /** Founder's office, chief of staff, CEO's office, generalist. Also the funding outreach. */
+  'founders-office': {
+    intro:
+      "I'm Adway, a fourth-year at IIT Kharagpur. I've built and shipped across product, growth " +
+      "and AI, and I'm at my best on the messy, undefined problems nobody owns yet.",
+    credentials: [
+      {
+        label: 'Quiet',
+        detail:
+          'Founded a privacy-first on-device AI tool for lawyers and therapists; 3 paid pilot users at $19/mo from 40+ discovery interviews.',
+      },
+      {
+        label: 'Blinkit',
+        detail:
+          'Built a VLM pipeline extracting 70+ attributes/SKU at ~92% accuracy, cutting manual cataloguing ~65%.',
+      },
+      {
+        label: 'Toddle',
+        detail:
+          'Cut manual ops effort ~70% with AI workflows on n8n, automating 880+ programs across edtech clients.',
+      },
+      {
+        label: 'Alpha Consults',
+        detail:
+          'Directed a 30+ member consultancy across 6+ live projects for Marico, Rapido and CARS24.',
+      },
+      {
+        label: 'IIT Kharagpur',
+        detail:
+          'Elected to the 15-member student government for 20,000+ students; led the first constitutional amendment in 22 years.',
+      },
+    ],
+  },
+
+  /** AI and ML engineering. Distinct from `engineering`, which is general software. */
+  ai: {
+    intro:
+      "I'm Adway, a fourth-year at IIT Kharagpur. I build AI systems end to end, from VLM and " +
+      'LLM pipelines running in production to fully on-device inference.',
+    credentials: [
+      {
+        label: 'Blinkit',
+        detail:
+          'Engineered a VLM pipeline extracting 70+ attributes/SKU at ~92% accuracy, cutting manual cataloguing ~65% and enabling automated putaway.',
+      },
+      {
+        label: 'Quiet',
+        detail:
+          'Built a fully on-device, offline AI note-taker with WhisperKit and Ollama, eliminating third-party breach risk for regulated professions.',
+      },
+      {
+        label: 'Toddle',
+        detail:
+          'Architected an LLM system compressing QBR prep from 2 days to 2 hours, plus AI workflows on n8n automating 880+ programs.',
+      },
+      {
+        label: 'Dream11',
+        detail:
+          'Built holdout-cohort simulations isolating promotional lift at p<0.05, lifting marketing ROI 20% across 220M+ users.',
+      },
+    ],
+  },
+
+  /** Data analysis, analytics, BI, data science. The measurement side of product. */
+  data: {
+    intro:
+      "I'm Adway, a fourth-year at IIT Kharagpur. I work the analysis side of product, from " +
+      'experiment design to large panel datasets, and I care about the decision the number drives.',
+    credentials: [
+      {
+        label: 'Dream11',
+        detail:
+          'Optimized marketing ROI 20% by simulating test-vs-control holdout cohorts to isolate statistically significant lift (p<0.05) across 220M+ users.',
+      },
+      {
+        label: 'Harvard Business School',
+        detail:
+          'Constructed a 10,000+ CEO-year panel across 8+ sources; regressions showed immigrant CEOs significantly outperform in globally-exposed sectors.',
+      },
+      {
+        label: 'Blinkit',
+        detail:
+          'Designed an inbound-stage profiler across 5 warehouses, diagnosing image-SKU mismatch as the driver of picking failures across 50K+ SKUs.',
+      },
+      {
+        label: 'Toddle',
+        detail:
+          'Eliminated ~15 hrs/week of manual data entry and accelerated CRM sync ~85% through API-driven JavaScript pipelines.',
+      },
+    ],
+  },
+
+  /** Growth, GTM, partnerships, marketing. */
+  growth: {
+    intro:
+      "I'm Adway, a fourth-year at IIT Kharagpur. I've worked growth and GTM across edtech, " +
+      'fantasy sports and FMCG, and I like building the systems that make growth repeatable.',
+    credentials: [
+      {
+        label: 'Toddle',
+        detail:
+          'Cut manual ops effort ~70% with AI workflows on n8n, automating 880+ programs and 100+ sales opportunities.',
+      },
+      {
+        label: 'Dream11',
+        detail:
+          'Shipped a Promotion Intelligence Tool tracking CTR, conversion and retention across 220M+ users, lifting marketing ROI 20%.',
+      },
+      {
+        label: 'Marico',
+        detail:
+          "Designed Kaya's D2C and HORECA GTM strategy, profiling 500+ retail nodes across 10 cities.",
+      },
+      {
+        label: 'Rapido',
+        detail:
+          'Launched Bike Pink, onboarding 300+ women captains via 20+ NGO partnerships across Delhi and Kolkata.',
+      },
+      {
+        label: 'Quiet',
+        detail:
+          'Converted 3 early ICP-fit users into paid pilots at $19/mo from 40+ customer-discovery interviews.',
+      },
+    ],
+  },
+
+  /** General software engineering. AI/ML roles take the `ai` track instead. */
+  engineering: {
+    intro:
+      "I'm Adway, a fourth-year at IIT Kharagpur. I build production systems across AI pipelines, " +
+      'internal tooling and data infrastructure.',
+    credentials: [
+      {
+        label: 'Blinkit',
+        detail:
+          'Engineered a VLM pipeline extracting 70+ attributes/SKU at ~92% accuracy, enabling automated putaway across 5 warehouses.',
+      },
+      {
+        label: 'Quiet',
+        detail:
+          'Built a fully on-device, offline AI note-taker with WhisperKit and Ollama for regulated professions.',
+      },
+      {
+        label: 'Toddle',
+        detail:
+          'Built API-driven JavaScript pipelines eliminating ~15 hrs/week of manual work and accelerating CRM sync ~85%.',
+      },
+      {
+        label: 'Dream11',
+        detail:
+          'Built interactive dashboards (Flask + Chart.js), cutting stakeholder reporting time 80%.',
+      },
+    ],
+  },
+};
+
+/**
+ * The intro and credentials for a role family, falling back to the general-purpose pair.
+ *
+ * ⚠️ THE FALLBACK IS NOT A DEFENSIVE DEFAULT, IT IS THE RIGHT ANSWER FOR `other`. A title the
+ * categoriser could not resolve — which on LinkedIn is often a post headline rather than a job
+ * title — is exactly when the broad pitch beats a confident guess at the wrong family.
+ */
+/**
+ * Categories that share another family's email.
+ *
+ * ⚠️ WITHOUT THIS, FOUR CATEGORIES SILENTLY GOT THE GENERIC EMAIL. `TRACKS` is keyed by
+ * category, and `strategy`, `business-analyst`, `product-analyst` and `data-analyst` have no
+ * entry of their own — so every strategy and ops role, which is a large share of what the
+ * filters admit, fell through to the fallback while looking exactly like a deliberate choice.
+ *
+ * Strategy, operations and business analysis all map to `consulting` on the owner's
+ * instruction: "for things like strategy and operations you can use a common one". They hire
+ * for the same thing. The two analyst rows follow their parent family for the same reason.
+ */
+const TRACK_ALIASES: Partial<Record<TrackKey, TrackKey>> = {
+  strategy: 'consulting',
+  'business-analyst': 'consulting',
+  'product-analyst': 'product',
+  'data-analyst': 'data',
+};
+
+export function trackFor(category: string): { intro: string; credentials: Credential[] } {
+  const key = (TRACK_ALIASES[category as TrackKey] ?? category) as TrackKey;
+  return TRACKS[key] ?? { intro: ME.intro, credentials: ME.credentials };
+}
+
+/**
+ * Every credential label across the default set AND all tracks.
+ *
+ * lib/mail-html.ts bolds these, and it derived them from `ME.credentials` alone until tracks
+ * existed — so a track-specific label like "Harvard Business School" or "Rapido" rendered
+ * plain while its neighbours were bold, in the email where it was the leading claim.
+ */
+export function allCredentialLabels(): string[] {
+  const labels = [
+    ...ME.credentials.map((c) => c.label),
+    ...Object.values(TRACKS).flatMap((t) => (t ? t.credentials.map((c) => c.label) : [])),
+  ];
+  return [...new Set(labels)];
+}
 
 /**
  * The User-Agent the polite scrapers identify themselves with.

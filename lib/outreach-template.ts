@@ -1,4 +1,4 @@
-import { ME } from '@/profile/me';
+import { ME, trackFor } from '@/profile/me';
 import type { FundingContact, FundingItem, FundingOutreach } from './types';
 
 /**
@@ -16,6 +16,9 @@ import type { FundingContact, FundingItem, FundingOutreach } from './types';
  *
  * Only three fields vary: the founder's first name, the company, and the raise.
  */
+
+/** Founder outreach always speaks to a founder, so the family never varies. */
+const FOUNDER_TRACK = trackFor('founders-office');
 
 const SUBJECT = 'Just saw the funding news, would love to help build!';
 
@@ -80,11 +83,15 @@ export function renderOutreachTemplate(
     // naturally here anyway, and em dashes are a common tell for machine-written copy.
     `Saw that ${item.company} recently raised ${renderFunding(item)}. Congratulations! It's an exciting stage to be at, and I'd love to explore whether I could be useful as you scale.`,
     '',
-    ME.intro,
+    // ⚠️ THE FOUNDER'S-OFFICE TRACK, NOT THE DEFAULT SET. Every recipient of this email is by
+    // definition the founder of a startup that just raised, and the ask below is explicitly a
+    // generalist one ("give me a messy problem"). Sending them the product or data bullets
+    // would answer a question they did not ask.
+    FOUNDER_TRACK.intro,
     '',
     "A few things I've built/worked on:",
     '',
-    ...ME.credentials.map((c) => `- ${c.label}: ${c.detail}`),
+    ...FOUNDER_TRACK.credentials.map((c) => `- ${c.label}: ${c.detail}`),
     '',
     "I'm not looking for a narrowly defined role. Give me a messy problem, and I'll figure it out.",
     '',

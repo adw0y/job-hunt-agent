@@ -25,8 +25,8 @@
  *     offering to bring the sender's experience "to Fathima Sajid". The greeting and the
  *     employer are two different questions, and this file keeps them apart.
  */
-import { ME, profileGaps } from '../profile/me';
-import { categoryLabel, categoryRank } from '../lib/job-category';
+import { ME, profileGaps, trackFor } from '../profile/me';
+import { categoryLabel, categoryOf, categoryRank } from '../lib/job-category';
 import { domainMatchesCompany } from '../lib/enrich';
 import { isPitchTarget, needsRelocation, passes } from '../lib/filters';
 import {
@@ -151,13 +151,19 @@ check(!renderJobOutreach(job(), null), 'no name means no draft, never "Hi there"
 // property of whoever wrote the profile first. The property actually worth guarding is that
 // the template reproduces the profile with nothing paraphrased, truncated or reordered.
 console.log('\n--- template: your own figures, verbatim from profile/me.ts ---');
+// ⚠️ RESOLVED FROM THE ROW'S CATEGORY, not from `ME.credentials`. Since tracks exist, the
+// bullets in a given email depend on the role family — this fixture is a Product Management
+// Intern, so it gets the product track. Asserting the general set here passed only while the
+// two happened to agree and went silent the moment either was edited.
+// scripts/check-tracks.mts owns the routing itself; this file only checks it arrives intact.
+const TRACK = trackFor(categoryOf(job().title));
 if (profileGaps().length > 0) {
   console.log(`  ⚠ profile/me.ts not filled in (${profileGaps().length} pending) — skipping`);
 } else {
-  for (const c of ME.credentials) {
+  for (const c of TRACK.credentials) {
     check(text.includes(`- ${c.label}: ${c.detail}`), `verbatim: "${c.label}"`);
   }
-  check(text.includes(ME.intro), 'carries the intro');
+  check(text.includes(TRACK.intro), 'carries the intro');
   check(
     text.includes(ME.availability.line),
     'carries the availability line',
@@ -654,21 +660,31 @@ const applyDraft = renderJobOutreach(job({ title: 'Product Intern' }), {
   ...contact,
   people: [{ name: 'Ananya Rao' }],
 });
-// ⚠️ THE POINT OF THIS BLOCK IS THAT THE TWO DRAFTS CANNOT DRIFT APART. They shipped from
-// separate copies of the credentials for about an hour upstream, and the pitch immediately
-// fell behind — it went out with no bullets at all. Both must render the SAME profile.
-for (const [label, d] of [['pitch', pitchDraft], ['application', applyDraft]] as const) {
+// ⚠️ THE POINT OF THIS BLOCK IS THAT NEITHER DRAFT SHIPS WITHOUT ITS EVIDENCE. The pitch went
+// out with no bullets at all for about an hour upstream, because it carried a second copy of
+// the credentials that fell behind the first.
+//
+// ⚠️ THE TWO NO LONGER CARRY THE SAME BULLETS, AND MUST NOT. These fixtures are a Senior Growth
+// Manager and a Product Intern, which resolve to the growth and product tracks respectively —
+// so this now resolves the track PER DRAFT. Asserting one shared set would fail for the right
+// reason and then get "fixed" by collapsing the tracks, which is the outcome to avoid.
+for (const [label, d, title] of [
+  ['pitch', pitchDraft, 'Senior Growth Manager'],
+  ['application', applyDraft, 'Product Intern'],
+] as const) {
   if (profileGaps().length > 0) {
     check(Boolean(d?.text), `the ${label} draft renders`, 'profile pending — content unchecked');
     continue;
   }
-  for (const c of ME.credentials) {
+  const tr = trackFor(categoryOf(title));
+  check((tr.credentials.length ?? 0) > 0, `the ${label} draft has evidence to carry`);
+  for (const c of tr.credentials) {
     check(
       Boolean(d?.text.includes(`- ${c.label}: ${c.detail}`)),
       `the ${label} draft carries "${c.label}" verbatim`
     );
   }
-  check(Boolean(d?.text.includes(ME.intro)), `the ${label} draft carries the intro`);
+  check(Boolean(d?.text.includes(tr.intro)), `the ${label} draft carries its track's intro`);
   check(
     Boolean(d?.text.includes(ME.availability.line)),
     `the ${label} draft states availability`

@@ -3,7 +3,7 @@
  * Costs NOTHING — no Gemini, no network. Run it freely:
  *   npx tsx scripts/check-outreach-template.mts
  */
-import { ME, profileGaps } from '../profile/me';
+import { ME, profileGaps, trackFor } from '../profile/me';
 import { renderFunding, renderOutreachTemplate } from '../lib/outreach-template';
 import type { FundingContact, FundingItem } from '../lib/types';
 
@@ -82,10 +82,15 @@ if (gaps.length > 0) {
   process.exit(bad === 0 ? 0 : 1);
 }
 
-for (const c of ME.credentials) {
+// ⚠️ THE FOUNDER'S-OFFICE TRACK, NOT `ME.credentials`. Every recipient of this email is the
+// founder of a startup that just raised, so lib/outreach-template.ts pins that track rather
+// than reading the general set. Asserting the general set here would pass only while the two
+// happened to agree, and would go quiet the moment the track was edited.
+const FOUNDER = trackFor('founders-office');
+for (const c of FOUNDER.credentials) {
   check(`credential survives verbatim: ${c.label}`, t.includes(`- ${c.label}: ${c.detail}`));
 }
-check('carries the intro', t.includes(ME.intro));
+check('carries the intro', t.includes(FOUNDER.intro));
 // The line that answers "can this person actually start?" — see ME.availability.
 check('carries the availability line', t.includes(ME.availability.line));
 for (const line of ME.signOff) {

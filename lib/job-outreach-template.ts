@@ -1,5 +1,5 @@
-import { ME } from '@/profile/me';
-import { categoryLabel } from './job-category';
+import { ME, trackFor } from '@/profile/me';
+import { categoryLabel, categoryOf, type JobCategory } from './job-category';
 import { isPitchTarget } from './filters';
 import { firstName } from './outreach-template';
 import { employerName, isRoleText } from './postjob';
@@ -224,14 +224,29 @@ export function jobSubject(job: Job): string {
  * shipped with no bullets at all, which the user noticed only when a founder replied asking
  * what they had actually done.
  */
-const EXPERIENCE_BULLETS = [
-  "A few things I've worked on:",
-  '',
-  ...ME.credentials.map((c) => `- ${c.label}: ${c.detail}`),
-];
+/**
+ * ⚠️ PER ROLE FAMILY SINCE TRACKS EXISTED, AND THEREFORE A FUNCTION RATHER THAN A CONSTANT.
+ *
+ * It was a module-level constant, which silently made the copy global: the first email
+ * rendered in a process fixed the bullets for every email after it. That is fine when there is
+ * one set and fatal when there are eight — a VC fund would have received whichever track
+ * happened to render first that morning.
+ *
+ * Both the application and the pitch draft call this with the SAME category, which is what
+ * stops the two from drifting apart the way they did upstream.
+ */
+function experienceBullets(category: JobCategory): string[] {
+  return [
+    "A few things I've worked on:",
+    '',
+    ...trackFor(category).credentials.map((c) => `- ${c.label}: ${c.detail}`),
+  ];
+}
 
-/** The line that introduces the candidate. Shared for the same reason the bullets are. */
-const INTRO = ME.intro;
+/** The line that introduces the candidate, in the register of the family being written to. */
+function introFor(category: JobCategory): string {
+  return trackFor(category).intro;
+}
 
 /**
  * ⚠️ THE SINGLE MOST LOAD-BEARING SENTENCE IN AN APPLICATION FROM A STUDENT, and the one the
@@ -296,14 +311,19 @@ export function renderJobOutreach(
     return renderInternshipPitch(job, greeting, person, company);
   }
 
+  // Resolved ONCE and passed to both halves, so the intro and the bullets can never come from
+  // two different tracks — an email that opens "I build AI systems end to end" and then lists
+  // consulting engagements is worse than either track sent whole.
+  const category = categoryOf(job.title);
+
   const text = [
     greeting === 'person' ? `Hi ${firstName(person as string)},` : 'Hi team,',
     '',
     opener,
     '',
-    INTRO,
+    introFor(category),
     '',
-    ...EXPERIENCE_BULLETS,
+    ...experienceBullets(category),
     '',
     // Same rule as the opener: with no company to name, the sentence keeps the user's words
     // and simply stops at the team. "to  and learn alongside the engineering team" is the
@@ -377,9 +397,11 @@ function renderInternshipPitch(
       ? `I came across your ${source} about ${about} at ${company} and wanted to reach out regarding ${regarding}.`
       : `I came across your ${source} about ${about} and wanted to reach out regarding ${regarding}.`,
     '',
-    INTRO,
+    // Same category the label above was derived from, so the pitch names one family and
+    // pitches with that family's evidence.
+    introFor(categoryOf(job.title)),
     '',
-    ...EXPERIENCE_BULLETS,
+    ...experienceBullets(categoryOf(job.title)),
     '',
     `I'd love to explore if there's an opportunity to contribute to ${team} as an intern.`,
     '',

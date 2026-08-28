@@ -60,6 +60,36 @@ Three other files carry your details:
 Run `npx tsx scripts/check-outreach-template.mts` to see exactly what your cold email says
 before anyone else does.
 
+### Tracks — one email per role family
+
+A VC fund and an AI-engineering team do not want to read the same five bullets. Each family
+gets its own intro and its own credentials, drawn from the same CV — what changes is which
+true things lead.
+
+| Track | Roles that route here | Leads with |
+|---|---|---|
+| `product` | PM, APM, product ops, product analyst, **AI PM** | Blinkit, Dream11, CARS24 |
+| `consulting` | consulting, **strategy, operations**, program mgmt, business analyst | Alpha Consults, Marico, Rapido |
+| `vc` | VC, PE, investment, M&A, deal advisory | Harvard Business School, CARS24 |
+| `founders-office` | founder's office, chief of staff, CEO's office, generalist | Quiet, Blinkit, IIT KGP |
+| `ai` | AI/ML engineer, GenAI, LLM, computer vision | Blinkit VLM, Quiet on-device |
+| `data` | data analyst, data science, analytics, BI | Dream11 holdout cohorts, HBS panel |
+| `growth` | growth, GTM, partnerships, marketing | Toddle, Dream11, Marico |
+| `engineering` | SWE, backend, frontend, SDE, DevOps | Blinkit, Quiet, Toddle |
+
+Two routing rules earn their keep: **"AI Product Manager" goes to `product`, not `ai`** (it's a
+product role that happens to be about AI), and **strategy + operations + business analysis all
+share `consulting`** — they hire for the same thing, and four near-identical emails would drift
+apart.
+
+A title the categoriser can't resolve — a LinkedIn post headline rather than a job title, which
+is most of them — falls back to the general-purpose email. That's deliberate: the broad pitch
+beats a confident guess at the wrong family.
+
+Tracks live in `profile/me.ts`; the routing lives in `lib/job-category.ts`. There is **one**
+answer to "what family is this role", and `scripts/check-tracks.mts` pins it — including a
+check that no category silently falls through to the generic email.
+
 ---
 
 ## What it targets
@@ -148,12 +178,13 @@ Everything is on a free tier.
 
 ## Tests
 
-28 scripts under `scripts/`, no network and no API spend for 23 of them:
+29 scripts under `scripts/`, no network and no API spend for 23 of them:
 
 ```bash
 npx tsx scripts/check-filters.mts           # which roles count — this file IS the spec
 npx tsx scripts/check-job-outreach.mts      # the application email contract
 npx tsx scripts/check-outreach-template.mts # renders your actual cold email
+npx tsx scripts/check-tracks.mts            # per-family email routing
 ```
 
 The five that need credentials (`check-imap`, `check-mailer`, `check-outreach`,

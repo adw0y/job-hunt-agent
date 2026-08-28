@@ -1,4 +1,4 @@
-import { ME, TODO } from '@/profile/me';
+import { ME, TODO, allCredentialLabels } from '@/profile/me';
 
 /**
  * Bold the metrics and the labels in an outreach email.
@@ -31,7 +31,11 @@ const rx = (s: string) => s.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  * the alternation matches the short form and leaves the tail of the long one plain.
  */
 const NAMES = [
-  ...ME.credentials.map((c) => c.label),
+  // ⚠️ ALL TRACKS, NOT JUST THE DEFAULT SET. This read `ME.credentials` alone until per-family
+  // tracks existed, so a label appearing only in a track — "Harvard Business School" in the VC
+  // email, "Rapido" in the consulting one — rendered plain while its neighbours were bold, in
+  // the exact email where it was the leading claim.
+  ...allCredentialLabels(),
   ME.education.shortName,
   ME.education.institution,
 ]
