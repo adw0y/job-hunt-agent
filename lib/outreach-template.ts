@@ -93,7 +93,11 @@ export function renderOutreachTemplate(
     '',
     ...FOUNDER_TRACK.credentials.map((c) => `- ${c.label}: ${c.detail}`),
     '',
-    "I'm not looking for a narrowly defined role. Give me a messy problem, and I'll figure it out.",
+    // ⚠️ REWRITTEN FOR VOICE. This read "Give me a messy problem, and I'll figure it out" —
+    // inherited verbatim from the upstream project's owner, and swaggering in a way this one
+    // is not. `my-wiki/wiki/sources/about_me.md` specifies a warm, even-keeled register where
+    // excitement runs inward and unearned authority is the cardinal sin.
+    "I'm not looking for a narrowly defined role. The problems that are still undefined are the ones I would rather work on.",
     '',
     // ⚠️ THE AVAILABILITY LINE IS NOT OPTIONAL POLISH. A founder reading an unsolicited note
     // from a student has one disqualifying question — "can they actually start?" — and an

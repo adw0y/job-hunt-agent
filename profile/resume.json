@@ -1,19 +1,17 @@
 {
-  "_comment": "The STRUCTURED resume. lib/tailor.ts feeds this to Gemini to reword bullets against a specific JD, and lib/pdf/resume-template.tsx renders the tailored result as a PDF. The model is under hard instructions never to invent anything not present here, and to keep the same roles, the same order and the same number of bullets — so what is written here is the ceiling on what it can ever claim. Anything absent from this file can never appear in a tailored resume. Every figure below is copied verbatim from Adway_Jha_PM.pdf.",
-
+  "_comment": "The STRUCTURED resume. lib/tailor.ts feeds this to Gemini to reword bullets against a specific JD, and lib/pdf/resume-template.tsx renders the tailored result as a PDF. The model is under hard instructions never to invent anything not present here, and to keep the same roles, the same order and the same number of bullets - so what is written here is the ceiling on what it can ever claim. Anything absent from this file can never appear in a tailored resume. SOURCES: figures come from Adway_Jha_PM.pdf, plus INSEAD, Anthill Ventures, the personal ML projects, the fintech thesis and the M&A medal from the Obsidian vault at Desktop/my-wiki/wiki/sources/ - all confirmed there, none of them on the PM CV. WARNING: the PM CV puts the Loans24 market at ~$8B while the 2025 CV says India’s financing market is $63.87B; the smaller figure is kept here so the email can never contradict the attached PDF.",
   "name": "Adway Jha",
   "email": "adwayjha06@gmail.com",
   "phone": "+91 8655194335",
   "location": "Kharagpur, India",
   "links": {
     "linkedin": "https://www.linkedin.com/in/adway-jha/",
-    "portfolio": "",
-    "github": ""
+    "portfolio": "https://adwayjha.pm",
+    "github": "",
+    "substack": "https://adwayjha.substack.com"
   },
-
   "_summaryNote": "2-3 sentences. The tailorer rewrites this per JD but stays factually inside it.",
-  "summary": "Fourth-year B.Arch student at IIT Kharagpur working across product, growth and AI engineering. Product management intern at Blinkit and Dream11, growth engineering intern at Toddle, and research intern at Harvard Business School. Founder of Quiet, a privacy-first on-device AI tool with paying pilot users. Comfortable shipping AI/automation pipelines end to end and taking ambiguous problems from 0 to 1.",
-
+  "summary": "Fourth-year B.Arch student at IIT Kharagpur working across product, growth and AI engineering. Product management intern at Blinkit and Dream11, growth engineering intern at Toddle, research at Harvard Business School and INSEAD. Founder of Quiet, a privacy-first on-device AI tool with paying pilot users. Comfortable shipping AI and automation pipelines end to end, and drawn to problems that are still undefined.",
   "education": [
     {
       "degree": "Bachelor of Architecture (B.Arch)",
@@ -22,7 +20,6 @@
       "score": ""
     }
   ],
-
   "_experienceNote": "Most recent first. Bullets are action-led, one sentence, under 200 chars, and carry a number wherever one honestly exists — the tailorer preserves quantified outcomes exactly and cannot add them.",
   "experience": [
     {
@@ -69,6 +66,16 @@
       ]
     },
     {
+      "role": "Research Assistant",
+      "company": "INSEAD",
+      "location": "Europe Campus (Remote)",
+      "dates": "May '25 - Jul '25",
+      "bullets": [
+        "Ran event-driven cumulative abnormal return (CAR) analysis across 15+ stocks at 1M+ records each under Prof. Abhishek Borah.",
+        "Built an Excel-Python automation pipeline that replaced the manual event-study workflow."
+      ]
+    },
+    {
       "role": "Research Intern",
       "company": "Harvard Business School",
       "location": "Remote",
@@ -76,6 +83,15 @@
       "bullets": [
         "Analyzed longitudinal data for 500+ Fortune 500 CEOs via Bloomberg and LinkedIn, mapping cross-border mobility to test performance hypotheses.",
         "Constructed a 10,000+ CEO-year panel across 8+ sources; regressions showed immigrant CEOs significantly outperform in globally-exposed sectors."
+      ]
+    },
+    {
+      "role": "Investments",
+      "company": "Anthill Ventures",
+      "location": "Remote",
+      "dates": "Jan '25 - Mar '25",
+      "bullets": [
+        "Worked on the investments side of an early-stage venture fund."
       ]
     },
     {
@@ -89,7 +105,6 @@
       ]
     }
   ],
-
   "positionsOfResponsibility": [
     {
       "role": "Editor & Student Representative",
@@ -112,7 +127,6 @@
       ]
     }
   ],
-
   "competitions": [
     {
       "title": "National Finalist & Gold Medalist (East Zone) — Nation Building 2025",
@@ -120,6 +134,14 @@
       "date": "2025",
       "bullets": [
         "Top 5 of 57,200+ participants, with a 100-Olympic-medal roadmap for India's Sports Minister."
+      ]
+    },
+    {
+      "title": "Silver — M&A Masterminds",
+      "organization": "Indian Institute of Technology, Delhi",
+      "date": "",
+      "bullets": [
+        "Built a full acquisition strategy across valuation, synergies and post-merger integration."
       ]
     },
     {
@@ -147,23 +169,70 @@
       ]
     }
   ],
-
-  "projects": [],
-
+  "projects": [
+    {
+      "name": "Agentic YouTube Q&A (RAG)",
+      "type": "Self project",
+      "dates": "",
+      "bullets": [
+        "Built a retrieval-augmented Q&A app over YouTube transcripts using LangChain, the Gemini API and FAISS."
+      ]
+    },
+    {
+      "name": "Customer Churn Prediction (ANN)",
+      "type": "Self project",
+      "dates": "",
+      "bullets": [
+        "Trained an artificial neural network in TensorFlow for customer-churn prediction and deployed it on Streamlit."
+      ]
+    },
+    {
+      "name": "India Stack, Inclusion & Fintech Inflection",
+      "type": "Published investment thesis",
+      "dates": "Oct 2025",
+      "bullets": [
+        "Published a fintech investment thesis on India Stack, embedded finance and the credit gap: India's 50% credit-to-GDP against a 145% global average.",
+        "https://adwayjha.substack.com/p/india-stack-inclusion-and-fintech"
+      ]
+    }
+  ],
   "skills": {
-    "languagesAndSoftware": ["Python", "JavaScript", "SQL", "Flask", "Chart.js"],
+    "languagesAndSoftware": [
+      "Python",
+      "JavaScript",
+      "SQL",
+      "Flask",
+      "Chart.js"
+    ],
     "coursework": {},
-    "tools": ["n8n", "Lovable", "Notion", "Bloomberg", "WhisperKit", "Ollama", "LLM pipelines", "VLM pipelines"]
+    "tools": [
+      "n8n",
+      "Lovable",
+      "Notion",
+      "Bloomberg",
+      "WhisperKit",
+      "Ollama",
+      "LLM pipelines",
+      "VLM pipelines"
+    ]
   },
-
   "awards": [
     "Podium finishes in 9 of 10 national strategy, consulting and finance case competitions against teams from India's leading STEM and business schools",
-    "Perplexity Campus Partner: drove 80+ Comet browser sign-ups in 30 days via sustained, targeted outreach across the IIT Kharagpur community"
+    "Perplexity Campus Partner: drove 80+ Comet browser sign-ups in 30 days via sustained, targeted outreach across the IIT Kharagpur community",
+    "CFA Level 1 (May 2026, results awaited)"
   ],
-
   "extraCurricular": [
-    { "category": "Journalism", "detail": "Authored 15+ student-grievance stories reaching 20K+ readers and managed Awaaz's annual newsletter, securing 7 institutional sponsors." },
-    { "category": "Technology", "detail": "Co-coordinated the 13th Indian Case Challenge (7,200+ participants), securing a CFA Institute tie-up, the first for any Indian STEM college." },
-    { "category": "Music", "detail": "Won Gold in 7 Western Vocals and Group events at the IIT KGP General Championship and Open IIT, placing 1st among 20+ residence halls." }
+    {
+      "category": "Journalism",
+      "detail": "Authored 15+ student-grievance stories reaching 20K+ readers and managed Awaaz's annual newsletter, securing 7 institutional sponsors."
+    },
+    {
+      "category": "Technology",
+      "detail": "Co-coordinated the 13th Indian Case Challenge (7,200+ participants), securing a CFA Institute tie-up, the first for any Indian STEM college."
+    },
+    {
+      "category": "Music",
+      "detail": "Won Gold in 7 Western Vocals and Group events at the IIT KGP General Championship and Open IIT, placing 1st among 20+ residence halls."
+    }
   ]
 }

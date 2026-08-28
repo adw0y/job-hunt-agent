@@ -1,30 +1,24 @@
 {
   "_comment": "Reusable application answers. The Google Form pre-filler (lib/gform.ts) reads this to build pre-filled links, and the form prompt shows them to the browser assistant. A blank field is left for you to fill by hand, which is safe. A WRONG field gets submitted, which is not. Fields left blank below are ones only you can answer — see SETUP.md.",
-
   "fullName": "Adway Jha",
   "firstName": "Adway",
   "lastName": "Jha",
-
   "email": "adwayjha06@gmail.com",
   "phone": "+918655194335",
   "whatsapp": "+918655194335",
-
   "city": "Kharagpur",
   "country": "India",
   "timezone": "IST (GMT+5:30)",
   "bestTimeToCall": "",
-
   "linkedin": "https://www.linkedin.com/in/adway-jha/",
-  "portfolio": "",
+  "portfolio": "https://adwayjha.pm",
   "github": "",
   "resumeLink": "",
-  "workSamplesLink": "",
-
+  "workSamplesLink": "https://adwayjha.substack.com/p/india-stack-inclusion-and-fintech",
   "currentRole": "Product Management Intern",
   "currentCompany": "",
-  "yearsExperience": "2 years across product, growth and AI engineering internships",
-  "education": "B.Arch, IIT Kharagpur (expected 2028)",
-
+  "yearsExperience": "2 years across product, growth, AI engineering and research internships",
+  "education": "B.Arch, IIT Kharagpur (expected 2028); CFA Level 1 (May 2026, results awaited)",
   "workAuthorization": "Indian citizen",
   "canWorkUsHours": "Yes",
   "openToRemote": "Yes",
@@ -32,13 +26,10 @@
   "earliestStartDate": "Immediately for remote; January 2027 for on-site",
   "expectedStipend": "",
   "englishProficiency": "Fluent",
-
   "whyThisRole": "I want an early-stage product role where I can own outcomes end to end. At Blinkit I diagnosed picking failures across 50K+ SKUs and shipped a VLM pipeline that cut manual cataloguing ~65%; at Dream11 I built a promotion analytics tool covering 220M+ users; and I am currently building Quiet, a privacy-first on-device AI tool with paying pilot users. I like ambiguous problems and turning them into something shipped.",
   "aboutMe": "Adway, a fourth-year B.Arch student at IIT Kharagpur working across product, growth and AI engineering. I have interned at Blinkit, Dream11 and Toddle, researched at Harvard Business School, and founded Quiet, an on-device AI tool for lawyers and therapists. I ship fast and automate the boring parts.",
   "hearAboutUs": "",
-
   "gender": "",
   "pronouns": "",
-
-  "additional": "IIT Kharagpur B.Arch (2023-2028). Product Management Intern at Blinkit - built a VLM pipeline extracting 70+ attributes/SKU at ~92% accuracy, cutting manual cataloguing ~65%, and authored the PRD mapping 8 app flows for 5 cross-functional teams. Growth Engineering Intern at Toddle - AI workflows on n8n automating 880+ programs, cutting manual ops effort ~70%. Product Intern at Dream11 - Promotion Intelligence Tool across 220M+ users, marketing ROI up 20%. Research Intern at Harvard Business School under Prof. Prithwiraj Choudhury - built a 10,000+ CEO-year panel across 8+ sources. Founder of Quiet - 3 paid pilot users at $19/mo from 40+ discovery interviews. Director at Alpha Consults, a 30+ member student consultancy delivering for Marico, Rapido and CARS24. Elected to the 15-member Technology Students' Gymkhana representing 20,000+ students; led the first constitutional amendment in 22 years. Gold Medalist at Case-a-Blanca (IIM Bangalore) and National Finalist at Nation Building 2025 (top 5 of 57,200+)."
+  "additional": "IIT Kharagpur B.Arch (2023-2028). Product Management Intern at Blinkit - built a VLM pipeline extracting 70+ attributes/SKU at ~92% accuracy, cutting manual cataloguing ~65%, and authored the PRD mapping 8 app flows for 5 cross-functional teams. Growth Engineering Intern at Toddle - AI workflows on n8n automating 880+ programs, cutting manual ops effort ~70%. Product Intern at Dream11 - Promotion Intelligence Tool across 220M+ users, marketing ROI up 20%. Research Intern at Harvard Business School under Prof. Prithwiraj Choudhury - built a 10,000+ CEO-year panel across 8+ sources. Founder of Quiet - 3 paid pilot users at $19/mo from 40+ discovery interviews. Director at Alpha Consults, a 30+ member student consultancy delivering for Marico, Rapido and CARS24. Elected to the 15-member Technology Students' Gymkhana representing 20,000+ students; led the first constitutional amendment in 22 years. Gold Medalist at Case-a-Blanca (IIM Bangalore) and National Finalist at Nation Building 2025 (top 5 of 57,200+). Research Assistant at INSEAD under Prof. Abhishek Borah - event-driven CAR analysis across 15+ stocks at 1M+ records each. Investments at Anthill Ventures. Published a fintech investment thesis on India Stack and embedded finance (adwayjha.substack.com). Silver at IIT Delhi M&A Masterminds. Personal projects: agentic YouTube Q&A RAG app (LangChain, Gemini, FAISS) and a customer-churn ANN in TensorFlow deployed on Streamlit."
 }

@@ -80,6 +80,12 @@ export const ME = {
      */
     portfolio: 'https://adwayjha.pm',
     github: '',
+    /**
+     * Where the fintech investment thesis lives. Cited by name in the VC track, because a
+     * published thesis is the closest thing a student has to a track record for that job —
+     * it is the artefact a fund can actually read and disagree with.
+     */
+    substack: 'https://adwayjha.substack.com',
   },
 
   education: {
@@ -135,9 +141,14 @@ export const ME = {
    * who checks LinkedIn against the email finds a contradiction that costs more than the
    * sentence is worth. Change it here if the numbering works differently.
    */
+  // ⚠️ "0 to 1" WAS HERE AND WAS REMOVED. `my-wiki/wiki/sources/about_me.md` — the owner's own
+  // voice specification — lists "founder-LinkedIn register" among its taste-disgusts by name,
+  // and that phrase sits squarely inside it. It was mine, not his; none of his own saved cold
+  // emails use it. The same document asks for long-breath sentences with an internal turn,
+  // understatement over exclamation, and no em dashes anywhere.
   intro:
     "I'm Adway, a fourth-year at IIT Kharagpur. I've spent the last two years across product, " +
-    'growth and AI engineering, and I like taking ambiguous problems from 0 to 1.',
+    'growth and AI engineering, and I tend to end up wherever the problem is least defined.',
 
   /**
    * ⚠️ VERBATIM INTO EVERY COLD EMAIL. Your strongest 4-6 items, your own figures.
@@ -358,24 +369,52 @@ export const TRACKS: Partial<Record<TrackKey, Track>> = {
       {
         label: 'Case competitions',
         detail:
-          "Gold at IIM Bangalore's Case-a-Blanca among 6,000+, and podium finishes in 9 of 10 national strategy and consulting competitions.",
+          "Gold at IIM Bangalore's Case-a-Blanca among 6,000+, Silver at IIT Delhi's M&A Masterminds, and podium finishes in 9 of 10 national competitions.",
       },
     ],
   },
 
-  /** VC, PE, investment and deal roles. */
+  /**
+   * VC, PE, investment and deal roles.
+   *
+   * ⚠️ THE STRONGEST TRACK, AND IT WAS THE WEAKEST UNTIL THE OBSIDIAN VAULT WAS READ. It ran
+   * on the PM CV alone, which omits every piece of finance-side work the owner has actually
+   * done: the INSEAD event studies, the Anthill Ventures investments stint, the published
+   * fintech thesis and the IIT Delhi M&A medal. All four are confirmed in
+   * `Desktop/my-wiki/wiki/sources/` and none of them are on `Adway_Jha_PM.pdf`.
+   *
+   * A cold email to a fund that leads with warehouse cataloguing is not a near miss; it is
+   * evidence for a different job. This is the family where the CV is the wrong source.
+   */
   vc: {
-    // Lifted in spirit from the owner's own VC outreach, which opened by naming the curiosity
-    // rather than the credential. It is the one family where wanting to learn reads as an
-    // asset instead of a gap.
+    // Grounded but not boastful, which is the register the voice profile asks for: excitement
+    // runs inward, and unearned authority is named there as the cardinal sin. The curiosity
+    // stays because it is true and because it is an asset here, but it now sits on top of
+    // real finance work rather than standing in for it.
     intro:
-      "I'm Adway, a fourth-year at IIT Kharagpur. I spend a lot of time reading about Indian " +
-      "startups, and I'm keen to learn how investing actually works, from sourcing through diligence.",
+      "I'm Adway, a fourth-year at IIT Kharagpur. I've done event studies at INSEAD, empirical " +
+      'research at Harvard Business School and a stint on the investments side at Anthill Ventures, ' +
+      'and I write about Indian fintech in my own time.',
     credentials: [
+      {
+        label: 'INSEAD',
+        detail:
+          'Ran event-driven CAR analysis across 15+ stocks at 1M+ records each under Prof. Abhishek Borah, building the Python pipeline that automated it.',
+      },
       {
         label: 'Harvard Business School',
         detail:
           'Built a 10,000+ CEO-year panel across 8+ sources; regressions showed immigrant CEOs significantly outperform in globally-exposed sectors.',
+      },
+      {
+        label: 'Anthill Ventures',
+        detail:
+          'Worked on the investments side of an early-stage fund, my first look at how deals actually get assessed.',
+      },
+      {
+        label: 'Fintech thesis',
+        detail:
+          "Published an investment thesis on India Stack and embedded finance, on why India's 50% credit-to-GDP against a 145% global average is the opening: adwayjha.substack.com",
       },
       {
         label: 'CARS24',
@@ -383,19 +422,9 @@ export const TRACKS: Partial<Record<TrackKey, Track>> = {
           'Ran PMF validation for Loans24 in a ~$8B market, mapping 20+ demand drivers via 90+ surveys and projecting 15.1% CAGR.',
       },
       {
-        label: 'Alpha Consults',
+        label: 'M&A Masterminds',
         detail:
-          'Directed a 30+ member consultancy across 6+ live projects, producing 3 sectoral reports on Marico, Rapido and CARS24.',
-      },
-      {
-        label: 'Quiet',
-        detail:
-          'Founded a privacy-first on-device AI tool and took it to 3 paid pilot users at $19/mo from 40+ customer-discovery interviews.',
-      },
-      {
-        label: 'Case-a-Blanca',
-        detail:
-          'Gold among 6,000+ at IIM Bangalore with a PCA-based logistic-regression model forecasting supply-chain disruptions.',
+          'Silver at IIT Delhi, building a full acquisition strategy across valuation, synergies and post-merger integration.',
       },
     ],
   },
@@ -459,6 +488,14 @@ export const TRACKS: Partial<Record<TrackKey, Track>> = {
         label: 'Dream11',
         detail:
           'Built holdout-cohort simulations isolating promotional lift at p<0.05, lifting marketing ROI 20% across 220M+ users.',
+      },
+      {
+        // From the Obsidian vault, not the PM CV — which lists no personal projects at all.
+        // For an AI-engineering team, unpaid work you chose to build is often the most
+        // convincing evidence in the email.
+        label: 'Own projects',
+        detail:
+          'Built an agentic YouTube Q&A RAG app (LangChain, Gemini API, FAISS) and a customer-churn ANN in TensorFlow, deployed on Streamlit.',
       },
     ],
   },
