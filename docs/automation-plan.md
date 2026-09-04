@@ -55,8 +55,13 @@
 - **Week 3:** Module 3 (outreach) + Notion portfolio with first 2 case studies
 - **Week 4+:** Iterate on what's converting; ramp mock interviews
 
-## Open decisions
-- Country / timezone (drives target sources — Internshala for IN, RemoteOK/Wellfound for global)
-- Notifications channel (Telegram vs Gmail digest vs both)
-- Where to host portfolio (Notion vs Vercel-hosted)
-- Real applications go through one account (e.g. `hello@lovingroom.co`) or a dedicated job-hunt email?
+> ⚠️ **This is the UPSTREAM project's original plan, kept for the reasoning behind the
+> architecture.** It was written for a different person with different goals. Where it and
+> this fork disagree, the fork is right: see README.md for what actually got built, and
+> SETUP.md for how to run it.
+
+## Open decisions — all now settled in this fork
+- ~~Country / timezone~~ → internships anywhere; full-time must be remote (`lib/filters.ts`)
+- ~~Notifications channel~~ → Telegram bot
+- ~~Where to host portfolio~~ → `adwayjha.pm` (not yet resolving; see `profile/me.ts`)
+- ~~Which account sends real applications~~ → `adwayjha06@gmail.com`, set as `GMAIL_USER`
