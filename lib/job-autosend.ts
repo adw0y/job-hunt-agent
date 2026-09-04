@@ -2,7 +2,7 @@ import { ME } from '@/profile/me';
 import { addressLooksLikePerson, isGenericEmail } from './contact';
 import { domainMatchesCompany } from './enrich';
 import { unboundedClock, type InvocationClock } from './invocation-clock';
-import { byPreference } from './job-category';
+import { byPreference, categoryOf } from './job-category';
 import { isHiringInbox } from './job-contact';
 import {
   isEditedJobDraft,
@@ -424,6 +424,9 @@ export async function runJobAutoSend(
         text: draft.text,
         // Only reaches the agent card's log line, so the readable label is the right one here.
         company: companyLabel(c.job),
+        // Attach the right resume for the role family (PM CV by default, consulting CV for
+        // the consulting family).
+        category: categoryOf(c.job.title),
       });
       const sentAt = new Date().toISOString();
       await saveJobOutreach(c.job.id, { ...draft, sentAt, sentTo: c.to });

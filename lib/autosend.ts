@@ -396,6 +396,8 @@ export async function runAutoSend(
         subject,
         text: draft.text,
         company: c.item.company,
+        // Founder outreach always uses the founder's-office track, which takes the PM CV.
+        category: 'founders-office',
       });
       const sentAt = new Date().toISOString();
       await saveFundingOutreach(c.item.id, { ...draft, sentAt, sentTo: c.to });

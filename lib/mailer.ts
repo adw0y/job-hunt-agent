@@ -1,7 +1,7 @@
 import { assertProfileComplete } from '@/profile/me';
 import nodemailer from 'nodemailer';
 import { toHtml } from './mail-html';
-import { RESUME_FILENAME, readResumePdf, resumeDelivery, resumeLinkUrl } from './resume-file';
+import { readResumeFor, resumeDelivery, resumeFilenameFor, resumeLinkUrl } from './resume-file';
 import { recordAgentRun, setAgentRunning } from './storage';
 
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
@@ -180,6 +180,12 @@ export async function sendOutreachMail(opts: {
    * both pointless and one of the things spam filters actually score on.
    */
   attachResume?: boolean;
+  /**
+   * The role family this outreach belongs to, so the right resume is attached: the PM CV
+   * for product/data/AI/founder's-office/engineering/growth/VC, the consulting CV for the
+   * consulting family. Omit for the default (PM) CV.
+   */
+  category?: string;
 }): Promise<SendResult> {
   const { company, attachResume = true, ...mail } = opts;
   await setAgentRunning('mailer');
@@ -201,7 +207,7 @@ export async function sendOutreachMail(opts: {
     // pass false because it is already in the thread, whichever way it travelled.
     const delivery = resumeDelivery();
     const wantsFile = attachResume && delivery !== 'link';
-    const resume = wantsFile ? await readResumePdf() : null;
+    const resume = wantsFile ? await readResumeFor(opts.category) : null;
 
     // The link goes UNDER the signature, where a signature link belongs, rather than being
     // injected into the body — the body is the user's own copy and the mailer does not edit it.
@@ -215,7 +221,7 @@ export async function sendOutreachMail(opts: {
       // all outreach passes through, so the dashboard send and the unattended cron can never
       // disagree about what the founder sees.
       html: toHtml(text),
-      ...(resume ? { attachments: [{ filename: RESUME_FILENAME, content: resume }] } : {}),
+      ...(resume ? { attachments: [{ filename: resumeFilenameFor(opts.category), content: resume }] } : {}),
     });
     await recordAgentRun('mailer', {
       state: 'ok',

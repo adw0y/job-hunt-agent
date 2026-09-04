@@ -55,6 +55,7 @@ import { runJobAutoSend } from './job-autosend';
 import { runJobPrepare } from './job-prepare';
 import { ingestHiringPost } from './paste';
 import { companyLabel, employerName } from './postjob';
+import { categoryOf } from './job-category';
 import { closeSequence, greetedIn, recordInitialSend } from './sequence';
 import type { FundingContact, FundingItem, JobContact, TrackedUrl, WhatsappLead } from './types';
 
@@ -448,6 +449,8 @@ export async function sendJobEmail(formData: FormData): Promise<void> {
       // that one is interpolated into the follow-up bodies. Two different questions - see
       // employerName/companyLabel in lib/postjob.ts.
       company: companyLabel(job),
+      // Attach the right resume for the role family.
+      category: categoryOf(job.title),
     });
     const sentAt = new Date().toISOString();
     await saveJobOutreach(id, { ...draft, sentAt: draft.sentAt ?? sentAt, sentTo: to });
@@ -627,7 +630,14 @@ export async function sendFundingEmail(formData: FormData): Promise<void> {
 
   try {
     const subject = outreach.subject || `${item.company} — quick note`;
-    const sent = await sendOutreachMail({ to, subject, text: outreach.text, company: item.company });
+    const sent = await sendOutreachMail({
+      to,
+      subject,
+      text: outreach.text,
+      company: item.company,
+      // Founder outreach always uses the founder's-office track, which takes the PM CV.
+      category: 'founders-office',
+    });
     const sentAt = new Date().toISOString();
     await saveFundingOutreach(id, {
       ...outreach,
