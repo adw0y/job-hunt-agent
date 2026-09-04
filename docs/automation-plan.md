@@ -63,5 +63,5 @@
 ## Open decisions — all now settled in this fork
 - ~~Country / timezone~~ → internships anywhere; full-time must be remote (`lib/filters.ts`)
 - ~~Notifications channel~~ → Telegram bot
-- ~~Where to host portfolio~~ → `adwayjha.pm` (not yet resolving; see `profile/me.ts`)
+- ~~Where to host portfolio~~ → none for now; the attached CV carries the contact details
 - ~~Which account sends real applications~~ → `adwayjha06@gmail.com`, set as `GMAIL_USER`

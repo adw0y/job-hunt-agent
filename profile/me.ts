@@ -69,16 +69,15 @@ export const ME = {
   links: {
     linkedin: 'https://www.linkedin.com/in/adway-jha/',
     /**
-     * ⚠️ THIS DOMAIN DID NOT RESOLVE WHEN IT WAS ADDED — `adwayjha.pm` returned NXDOMAIN, not
-     * a timeout or a 404, meaning no DNS record existed at all.
+     * Empty on the owner's instruction, 2026-09-04: "adwayjha.pm remove this - use the cv you
+     * have". The domain returned NXDOMAIN when it was added, and a link that fails to load
+     * loses exactly the reader who cared enough to click it. The attached CV carries the
+     * contact details instead, which is the point of attaching it.
      *
-     * It is wired in on the owner's instruction and appears in the sign-off of every outreach
-     * email. A link that fails to load is worse than no link: the recipient who cared enough
-     * to click is the one you lose, and they read it as carelessness rather than as a domain
-     * still being set up. VERIFY IT LOADS BEFORE RAISING ANY SEND CAP. If it is not going
-     * live, set this to '' and drop it from `signOff` below.
+     * If the site goes live later, setting this is not enough — add it back to `signOff` too,
+     * which is where it actually reaches a recipient.
      */
-    portfolio: 'https://adwayjha.pm',
+    portfolio: '',
     github: '',
     /**
      * Where the fintech investment thesis lives. Cited by name in the VC track, because a
@@ -209,9 +208,7 @@ export const ME = {
    * Nothing is lost: the sending Gmail already carries the address, the resume PDF is attached
    * to every message, and the phone number is on it.
    */
-  // `adwayjha.pm` is safe to put here despite the bolding rule above: it carries no run of two
-  // or more digits, so nothing in it matches. See the NXDOMAIN warning on `links.portfolio`.
-  signOff: ['Adway Jha', 'IIT Kharagpur', 'adwayjha.pm'] as string[],
+  signOff: ['Adway Jha', 'IIT Kharagpur'] as string[],
 
   /**
    * Subject lines. Deliberately NOT interpolated with the role or company.
@@ -407,9 +404,14 @@ export const TRACKS: Partial<Record<TrackKey, Track>> = {
           'Built a 10,000+ CEO-year panel across 8+ sources; regressions showed immigrant CEOs significantly outperform in globally-exposed sectors.',
       },
       {
+        // Owner's own correction, 2026-09-04: "at anthill ventures i sourced". The previous
+        // wording ("worked on the investments side") was a placeholder written when the vault
+        // recorded the role but not the responsibility, and it was the only bullet in this
+        // email with no verb worth reading. Sourcing is the top of a fund's pipeline and the
+        // part a junior actually owns, so naming it is both more accurate and more useful.
         label: 'Anthill Ventures',
         detail:
-          'Worked on the investments side of an early-stage fund, my first look at how deals actually get assessed.',
+          'Sourced deals at an early-stage venture fund, screening startups into the top of the investment pipeline.',
       },
       {
         label: 'Fintech thesis',
@@ -475,9 +477,12 @@ export const TRACKS: Partial<Record<TrackKey, Track>> = {
           'Engineered a VLM pipeline extracting 70+ attributes/SKU at ~92% accuracy, cutting manual cataloguing ~65% and enabling automated putaway.',
       },
       {
+        // Stack specifics from the vault's Quiet entity page. An AI team reads "WhisperKit
+        // (MLX) and Ollama" as someone who has actually shipped local inference; "an on-device
+        // AI tool" reads as someone who has heard of it. Same claim, named parts.
         label: 'Quiet',
         detail:
-          'Built a fully on-device, offline AI note-taker with WhisperKit and Ollama, eliminating third-party breach risk for regulated professions.',
+          'Shipped a macOS note-taker running WhisperKit (MLX) and Ollama fully on-device, with AES-GCM at rest, so audio never leaves the machine.',
       },
       {
         label: 'Toddle',
@@ -554,6 +559,14 @@ export const TRACKS: Partial<Record<TrackKey, Track>> = {
         label: 'Rapido',
         detail:
           'Launched Bike Pink, onboarding 300+ women captains via 20+ NGO partnerships across Delhi and Kolkata.',
+      },
+      {
+        // From the vault, not the PM CV, which omits Unlock.fit entirely. It is the only
+        // actual GROWTH role the owner has held, and this track had been making the case for
+        // growth work out of product and consulting bullets because nothing better was loaded.
+        label: 'Unlock.fit',
+        detail:
+          'Led a 9-person team as Project Lead across SEO, web and app analytics, social, affiliate programs and channel partnerships.',
       },
       {
         label: 'Quiet',
