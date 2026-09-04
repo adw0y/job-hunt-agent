@@ -6,6 +6,8 @@ import { isHiringInbox } from '@/lib/job-contact';
 import { isTeamDraft } from '@/lib/job-outreach-template';
 import { greetedIn } from '@/lib/sequence';
 import { companyLabel } from '@/lib/postjob';
+import { categoryOf } from '@/lib/job-category';
+import { resumeFor } from '@/lib/resume-file';
 import { JobDraftBlock } from '../job-draft-block';
 import { Nav } from '../nav';
 import { SendJobButton } from '../send-job-button';
@@ -112,6 +114,9 @@ export default async function DraftsPage() {
                       &amp; draft” on the jobs page to look one up.
                     </p>
                   )}
+                  <p className="mt-1 text-[11px] text-zinc-400 dark:text-zinc-500">
+                    Attaches: {resumeFor(categoryOf(job.title)).filename}
+                  </p>
                   <JobDraftBlock id={job.id} draft={draft} greeted={greeted} />
                 </li>
               );
