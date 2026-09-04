@@ -8,7 +8,7 @@ import Link from 'next/link';
 export function Nav({
   current,
 }: {
-  current: 'home' | 'mail' | 'linkedin' | 'funding' | 'jobs' | 'paste' | 'database';
+  current: 'home' | 'mail' | 'linkedin' | 'funding' | 'jobs' | 'drafts' | 'paste' | 'database';
 }) {
   const tab = (href: string, key: typeof current, label: string) => (
     <Link
@@ -33,6 +33,7 @@ export function Nav({
       {tab('/linkedin', 'linkedin', 'LinkedIn')}
       {tab('/funding', 'funding', 'Funding outreach')}
       {tab('/jobs', 'jobs', 'Discovered jobs')}
+      {tab('/drafts', 'drafts', 'Drafts')}
       {tab('/paste', 'paste', 'Paste a post')}
       {tab('/database', 'database', 'Database')}
     </nav>

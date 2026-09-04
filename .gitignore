@@ -53,3 +53,6 @@ next-env.d.ts
 # ...but the template MUST be committed — it is the setup documentation.
 # `.env*` above swallows it, so this un-ignores it explicitly.
 !.env.example
+
+.vercel
+.env*

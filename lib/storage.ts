@@ -113,6 +113,26 @@ export async function getRecentJobs(limit = 50): Promise<Job[]> {
   return jobs;
 }
 
+/** Every job id in the index, newest first. Used by the consolidated /drafts page. */
+export async function getAllJobIds(): Promise<string[]> {
+  return (await redis().zrange(JOBS_INDEX, 0, -1, { rev: true })) as string[];
+}
+
+/** Batch-fetch jobs by id, preserving the order of `ids`. */
+export async function getJobs(ids: string[]): Promise<Map<string, Job>> {
+  const out = new Map<string, Job>();
+  if (ids.length === 0) return out;
+  const pipe = redis().pipeline();
+  for (const id of ids) pipe.get(jobKey(id));
+  const raws = (await pipe.exec()) as (string | Job | null)[];
+  ids.forEach((id, i) => {
+    const raw = raws[i];
+    if (!raw) return;
+    out.set(id, typeof raw === 'string' ? (JSON.parse(raw) as Job) : raw);
+  });
+  return out;
+}
+
 export async function getTracked(id: string): Promise<TrackedUrl | null> {
   const raw = await redis().get(trackerKey(id));
   if (!raw) return null;

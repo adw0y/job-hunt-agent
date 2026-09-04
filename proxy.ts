@@ -53,6 +53,7 @@ export const config = {
     '/linkedin',
     '/funding',
     '/jobs',
+    '/drafts',
     '/paste',
     '/database',
     '/api/contacts',
